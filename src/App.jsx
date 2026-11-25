@@ -26,7 +26,7 @@ export default function App() {
       quantity: 1
     }
   ]);
-  const [wishlist, setWishlist] = useState(['aether-sphere-mono']);
+  const [wishlist, setWishlist] = useState(['mh-levitas-turntable']);
   const [currency, setCurrency] = useState('USD');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');

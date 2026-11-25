@@ -7,9 +7,9 @@ export default function AnnouncementBar() {
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-[#c59b4b]"></span>
-          <span className="text-[#efe9de]">Batch 04 allocation</span>
+          <span className="text-[#efe9de] font-medium">MH Technologies</span>
           <span className="text-[#8a847a]">•</span>
-          <span>Calibrated in Copenhagen</span>
+          <span>Batch 04 allocation open — Calibrated in Copenhagen</span>
         </div>
 
         <div className="flex items-center gap-6 text-xs text-[#8a847a]">

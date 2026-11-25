@@ -21,7 +21,7 @@ export default function AcousticEngineering() {
     {
       title: 'Monolithic 6061-T6 billet',
       tagline: 'CNC machined from a solid 4.2kg aluminum block',
-      desc: 'Extruded plastic shells flex and radiate standing waves that color acoustic timbre. Every Aether chassis begins as a solid billet of aerospace aluminum, carved by 5-axis robotic milling.',
+      desc: 'Extruded plastic shells flex and radiate standing waves that color acoustic timbre. Every MH Technologies chassis begins as a solid billet of aerospace aluminum, carved by 5-axis robotic milling.',
       metric: 'Zero dB',
       metricLabel: 'Parasitic cabinet resonance',
       image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80',

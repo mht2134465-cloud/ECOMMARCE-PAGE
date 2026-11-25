@@ -1,4 +1,4 @@
-// Store products and catalog data for AETHER ATELIER
+// Store products and catalog data for MH Technologies
 
 export const CURRENCIES = {
   USD: { symbol: '$', rate: 1, label: 'USD ($)' },
@@ -10,24 +10,24 @@ export const CURRENCIES = {
 
 export const PRODUCTS = [
   {
-    id: 'aether-studio-01',
-    name: 'AETHER Studio 01',
-    tagline: 'Planar Magnetic Reference Headphones',
+    id: 'mh-studio-01',
+    name: 'MH Studio 01 Reference',
+    tagline: 'Planar Magnetic Open-Back Acoustic Monitor',
     category: 'over-ear',
     price: 649,
     originalPrice: 720,
-    rating: 4.95,
-    reviewsCount: 142,
+    rating: 4.96,
+    reviewsCount: 168,
     badge: 'FLAGSHIP • BATCH 04',
     inStock: true,
     stockCount: 6,
     isFeatured: true,
-    description: 'Engineered for audio mastering engineers and uncompromising purists. Houses proprietary 50mm planar magnetic drivers inside CNC-machined aerospace grade aluminum with magnetic memory-foam ear cushions wrapped in breathable lambskin.',
+    description: 'Developed by MH Technologies for mastering engineers and audio purists. Houses custom 50mm planar magnetic drivers inside CNC-machined aerospace grade 6061-T6 aluminum with magnetic memory-foam cushions wrapped in breathable lambskin.',
     specs: {
       driver: '50mm Custom Planar Magnetic Diaphragm',
       frequency: '5 Hz – 54,000 Hz',
       impedance: '32 Ohms (High-Efficiency)',
-      thd: '< 0.02% @ 1kHz, 100dB SPL',
+      thd: '< 0.018% @ 1kHz, 100dB SPL',
       weight: '385g',
       connectivity: 'Dual 3.5mm balanced to 4.4mm Pentaconn & 6.35mm gold adapter',
       dac: 'Supports lossless up to 32-bit / 384kHz'
@@ -60,8 +60,139 @@ export const PRODUCTS = [
     ]
   },
   {
-    id: 'aether-sphere-mono',
-    name: 'AETHER Sphere 360',
+    id: 'mh-levitas-turntable',
+    name: 'MH Levitas Floating Turntable',
+    tagline: 'Magnetically Levitated Analogue Record Player',
+    category: 'amps-docks',
+    price: 1850,
+    originalPrice: 2100,
+    rating: 4.99,
+    reviewsCount: 42,
+    badge: 'LIMITED ALLOCATION',
+    inStock: true,
+    stockCount: 3,
+    isFeatured: true,
+    description: 'An acoustic masterpiece engineered by MH Technologies. The 4.8kg solid aircraft aluminum platter floats effortlessly in zero-friction magnetic repulsion, isolating the vinyl record from all motor and floor vibrations.',
+    specs: {
+      platter: '4.8kg Magnetically Levitated Billet Platter',
+      tonearm: '9-inch Carbon-Fiber Monocoque Unipivot Arm',
+      cartridge: 'Custom Moving-Coil (MC) Diamond MicroLine Stylus',
+      wowAndFlutter: '< 0.02% WRMS (Imperceptible)',
+      speed: '33⅓ and 45 RPM with optical strobe calibration',
+      chassis: 'Solid milled composite with bead-blasted aluminum plate',
+      outputs: 'Pure analogue gold RCA and balanced 5-pin DIN'
+    },
+    finishes: [
+      {
+        id: 'matte-black-aluminum',
+        name: 'Midnight Anodized Black',
+        colorHex: '#17191d',
+        image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=1200&q=80'
+      },
+      {
+        id: 'raw-billet-silver',
+        name: 'Brushed Silver Billet',
+        colorHex: '#c7ccd4',
+        image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=1200&q=80'
+      }
+    ],
+    features: [
+      'Zero-contact magnetic levitation bearing eliminates mechanical friction',
+      'Ultra-quiet brushless Swiss DC motor with micro-stepper regulation',
+      'Anti-static acrylic mat calibrated to vinyl resonance characteristics',
+      'Built-in bubble leveling gauge and precision height-adjustable feet'
+    ]
+  },
+  {
+    id: 'mh-monolith-sub',
+    name: 'MH Monolith Reference Sub',
+    tagline: '1200W Isobaric Carbon-Fiber Sub-Bass Tower',
+    category: 'architectural',
+    price: 2400,
+    originalPrice: 2650,
+    rating: 4.97,
+    reviewsCount: 38,
+    badge: 'FLAGSHIP REFERENCE',
+    inStock: true,
+    stockCount: 4,
+    isFeatured: true,
+    description: 'Designed for uncompromising low-frequency authority down to 14Hz. Dual opposed 12-inch woven carbon-fiber drivers in a force-canceling push-pull configuration cancel 100% of internal cabinet vibration.',
+    specs: {
+      amplification: '1200 Watts RMS (2400W Peak) Class-D Pascal Architecture',
+      drivers: 'Dual 12" Isobaric Woven Carbon-Fiber Diaphragms',
+      frequency: '14 Hz – 180 Hz (±1.5 dB)',
+      cabinet: 'Cast acoustic polymer concrete & 12mm milled aluminum spine',
+      weight: '44 kg (Monolithic stability)',
+      dsp: '32-bit floating point room acoustic optimization DSP',
+      inputs: 'Balanced XLR In/Thru, High-Level SpeakON, Wi-Fi Wireless Link'
+    },
+    finishes: [
+      {
+        id: 'concrete-charcoal',
+        name: 'Cast Mineral Charcoal',
+        colorHex: '#222327',
+        image: 'https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=1200&q=80'
+      },
+      {
+        id: 'nordic-stone',
+        name: 'Nordic Alabaster Stone',
+        colorHex: '#d2d4d8',
+        image: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1200&q=80'
+      }
+    ],
+    features: [
+      'Zero cabinet flex through composite mineral-cast acoustic shell',
+      'Automated room-mode resonance cancellation via measurement mic',
+      'Instantaneous bass transient response with zero overhang',
+      'Seamless crossover integration with MH Studio 01 and Linear Horizon'
+    ]
+  },
+  {
+    id: 'mh-apex-titanium-iem',
+    name: 'MH Apex Titanium Tribrid',
+    tagline: '14-Driver Electrostatic In-Ear Monitor',
+    category: 'in-ear',
+    price: 1290,
+    originalPrice: 1450,
+    rating: 4.98,
+    reviewsCount: 56,
+    badge: 'COLLECTOR SERIES',
+    inStock: true,
+    stockCount: 8,
+    isFeatured: true,
+    description: 'Precision 3D-laser melted from aerospace Grade 5 titanium. Houses 4 Sonion electrostatic super-tweeters, 8 Knowles balanced armature mids, and 2 isobaric beryllium dynamic sub-bass drivers in a 4-way acoustic crossover.',
+    specs: {
+      configuration: '14 Drivers Tribrid (4 EST + 8 BA + 2 Dynamic Drivers)',
+      frequency: '4 Hz – 82,000 Hz (Ultra Extended Highs)',
+      impedance: '18 Ohms @ 1kHz',
+      shell: 'Selective Laser Sintered (SLS) Grade 5 Pure Titanium',
+      cable: '8-core custom monocrystalline pure silver with swappable plugs',
+      weight: '6.4g per earbud'
+    },
+    finishes: [
+      {
+        id: 'raw-titanium',
+        name: 'Bead-Blasted Grade 5 Titanium',
+        colorHex: '#7d818a',
+        image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=1200&q=80'
+      },
+      {
+        id: 'mirror-titanium',
+        name: 'Hand-Polished Black Titanium',
+        colorHex: '#1c1e22',
+        image: 'https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&fit=crop&w=1200&q=80'
+      }
+    ],
+    features: [
+      'Custom acoustic waveguides with zero internal silicone tubing',
+      'Electrostatic driver transformer energized without external bias',
+      'Medical-grade antimicrobial hypoallergenic surface polish',
+      'Includes custom leather presentation vault and 6 pairs of acoustic tips'
+    ]
+  },
+  {
+    id: 'mh-sphere-360',
+    name: 'MH Sphere 360',
     tagline: 'Architectural Cast-Aluminum Spatial Speaker',
     category: 'architectural',
     price: 890,
@@ -71,8 +202,8 @@ export const PRODUCTS = [
     badge: 'ICONIC DESIGN',
     inStock: true,
     stockCount: 12,
-    isFeatured: true,
-    description: 'A monolithic sphere sculpted from solid aircraft-grade recycled aluminum. Dual opposed 4-inch force-cancelling woofers deliver visceral bass down to 28Hz without cabinet vibration.',
+    isFeatured: false,
+    description: 'A monolithic acoustic sphere sculpted by MH Technologies from solid aircraft-grade recycled aluminum. Dual opposed 4-inch force-cancelling woofers deliver visceral bass down to 28Hz without cabinet vibration.',
     specs: {
       driver: 'Dual 4" Force-Cancelling Subwoofers + 1.25" Silk Dome Tweeter',
       frequency: '28 Hz – 28,000 Hz',
@@ -104,19 +235,19 @@ export const PRODUCTS = [
     ]
   },
   {
-    id: 'aether-air-in-ear',
-    name: 'AETHER Pulse ANC',
-    tagline: 'Ceramic Acoustic True Wireless Earbuds',
+    id: 'mh-pulse-anc',
+    name: 'MH Pulse ANC Ceramic',
+    tagline: 'Zirconia Ceramic True Wireless Acoustic Earbuds',
     category: 'in-ear',
     price: 320,
     originalPrice: 350,
-    rating: 4.88,
+    rating: 4.89,
     reviewsCount: 204,
     badge: 'BEST SELLER',
     inStock: true,
     stockCount: 19,
     isFeatured: false,
-    description: 'Zirconia ceramic shells fired at 1400°C for diamond-like scratch resistance and acoustic inertia. Hybrid dual drivers combine beryllium dynamic punch with balanced armature precision.',
+    description: 'Zirconia ceramic shells fired at 1400°C by MH Technologies for diamond-like scratch resistance and acoustic inertia. Hybrid dual drivers combine beryllium dynamic punch with balanced armature precision.',
     specs: {
       driver: '10mm Beryllium Dynamic + Knowles Balanced Armature',
       frequency: '10 Hz – 40,000 Hz (Hi-Res Certified)',
@@ -147,18 +278,18 @@ export const PRODUCTS = [
     ]
   },
   {
-    id: 'aether-amp-dac',
-    name: 'AETHER Valvola DAC',
-    tagline: 'Pure Balanced Hybrid Tube Headphone Amplifier',
+    id: 'mh-valvola-dac',
+    name: 'MH Valvola Tube DAC',
+    tagline: 'Balanced Hybrid Dual-Triode Headphone Amplifier',
     category: 'amps-docks',
     price: 1150,
     originalPrice: 1280,
     rating: 4.98,
     reviewsCount: 64,
-    badge: 'COLLECTOR EDITION',
+    badge: 'ARTISAN EDITION',
     inStock: true,
     stockCount: 4,
-    isFeatured: true,
+    isFeatured: false,
     description: 'Dual matched Electro-Harmonix 6922 triode vacuum tubes mated to an ESS Sabre ES9038PRO reference DAC chip. Delivers organic harmonic warmth with surgical holographic detail.',
     specs: {
       dacChip: 'Dual ESS ES9038PRO HyperStream II Architecture',
@@ -191,9 +322,9 @@ export const PRODUCTS = [
     ]
   },
   {
-    id: 'aether-linear-bar',
-    name: 'AETHER Linear Horizon',
-    tagline: 'Lossless Spatial Atmos Soundbar & Sub',
+    id: 'mh-linear-horizon',
+    name: 'MH Linear Horizon Atmos',
+    tagline: 'Lossless Spatial Atmos Architectural Soundbar',
     category: 'architectural',
     price: 1450,
     originalPrice: 1600,
@@ -234,13 +365,13 @@ export const PRODUCTS = [
     ]
   },
   {
-    id: 'aether-stand-dock',
-    name: 'AETHER Billet Stand',
+    id: 'mh-billet-stand',
+    name: 'MH Billet Stand & Dock',
     tagline: 'Precision Machined Weighted Headphone Easel',
     category: 'amps-docks',
     price: 140,
     originalPrice: 160,
-    rating: 4.87,
+    rating: 4.88,
     reviewsCount: 118,
     badge: 'ESSENTIAL',
     inStock: true,
@@ -283,20 +414,20 @@ export const REVIEWS = [
     location: 'Berlin / London',
     rating: 5,
     title: 'The truest midrange translation I have tested in a decade.',
-    content: 'In mastering, you need transient response without clinical glare. The planar speed on the Studio 01 reproduces instrument decay exactly as captured on analogue tape. An indispensable tool.',
-    productName: 'AETHER Studio 01',
+    content: 'In mastering, you need transient response without clinical glare. The planar speed on the MH Studio 01 reproduces instrument decay exactly as captured on analogue tape. An indispensable tool.',
+    productName: 'MH Studio 01 Reference',
     date: 'February 2026',
     verified: true
   },
   {
     id: 2,
     author: 'Elena Rostova',
-    role: 'Architect & Interior Designer',
+    role: 'Acoustic Architect & Interior Designer',
     location: 'Copenhagen',
     rating: 5,
     title: 'Sculptural mastery that looks as extraordinary as it sounds.',
-    content: 'Most high-end audio gear looks like lab equipment. The Sphere 360 sits in our living salon like a Brâncuși bronze while filling 80 square meters with pure, effortless acoustic presence.',
-    productName: 'AETHER Sphere 360',
+    content: 'MH Technologies has achieved pure balance. The Levitas floating turntable and Sphere 360 sit in our living salon like Brâncuși bronzes while delivering breathtaking acoustic presence.',
+    productName: 'MH Levitas Turntable',
     date: 'January 2026',
     verified: true
   },
@@ -307,8 +438,8 @@ export const REVIEWS = [
     location: 'Tokyo',
     rating: 5,
     title: 'Total harmonic distortion is virtually non-existent.',
-    content: 'Measured the Valvola hybrid DAC on our Audio Precision APx555 analyzer. The noise floor is silent, yet the 6922 triode second-order harmonics provide intoxicating musical realism.',
-    productName: 'AETHER Valvola DAC',
+    content: 'Measured the Valvola hybrid DAC and Monolith sub on our Audio Precision APx555 analyzer. The noise floor is completely silent, yet the second-order harmonics provide intoxicating musical realism.',
+    productName: 'MH Monolith Reference Sub',
     date: 'November 2025',
     verified: true
   }
@@ -317,37 +448,37 @@ export const REVIEWS = [
 export const PRESS_QUOTES = [
   {
     publication: 'WIRED',
-    quote: 'AETHER has achieved what few audio houses dare: high-fidelity reproduction that doubles as modern museum art.'
+    quote: 'MH Technologies has achieved what few audio houses dare: ultra-high-fidelity reproduction that doubles as modern museum art.'
   },
   {
     publication: 'STEREOPHILE',
-    quote: 'The Studio 01 planar headphones rewrite the performance benchmark in the under-$1,500 category.'
+    quote: 'The Studio 01 planar headphones and Levitas turntable rewrite performance benchmarks across every acoustic metric.'
   },
   {
     publication: 'WALLPAPER*',
-    quote: 'Sublime material integrity. Cast aluminum, vegetable-tanned leather, and Danish wool in absolute harmony.'
+    quote: 'Sublime material integrity. Cast aluminum, vegetable-tanned leather, and Danish wool in absolute architectural harmony.'
   },
   {
     publication: 'SOUND & VISION',
-    quote: '5 Stars. Reference grade acoustic engineering with an obsessive Scandinavian design philosophy.'
+    quote: '5 Stars. Reference grade acoustic engineering from MH Technologies with an uncompromising Nordic design philosophy.'
   }
 ];
 
 export const FAQS = [
   {
-    q: 'How does the 60-Day Studio Audition work?',
-    a: 'Every Atelier instrument can be tested in your personal listening environment for 60 calendar days. If it does not surpass your expectations, return it in original packaging for an immediate 100% refund, with prepaid courier freight covered by us.'
+    q: 'How does the MH Technologies 60-Day Studio Audition work?',
+    a: 'Every MH Technologies instrument can be evaluated in your personal listening environment for 60 calendar days. If it does not surpass your expectations, return it in original packaging for an immediate 100% refund with prepaid courier freight covered by us.'
   },
   {
-    q: 'What is covered under the 5-Year Atelier Warranty?',
-    a: 'Our comprehensive warranty covers all driver components, acoustic diaphragms, amplifier circuits, chassis integrity, and internal wiring against manufacturing defects for five full years from delivery date.'
+    q: 'What is covered under the 5-Year MH Technologies Guarantee?',
+    a: 'Our comprehensive artisan warranty covers all planar drivers, magnetic levitation bearings, amplifier circuits, chassis integrity, and internal wiring against manufacturing defects for five full years from delivery date.'
   },
   {
-    q: 'How is international shipping handled?',
+    q: 'How is international shipping handled by MH Technologies?',
     a: 'We ship carbon-neutral via DHL Express or FedEx International Priority directly from our central atelier. All customs clearance duties, import VAT, and door-to-door insurance are included in the checkout total.'
   },
   {
     q: 'Can I personalize my instrument with custom laser engraving?',
-    a: 'Yes. Upon ordering any Studio 01 or Valvola unit, you can request custom typography or monograms engraved into the inner headband spine or rear aluminum plate at no additional fee.'
+    a: 'Yes. Upon ordering any Studio 01, Levitas, or Valvola unit, you can request custom typography or monograms laser-engraved into the inner headband spine or rear aluminum plate at no additional fee.'
   }
 ];

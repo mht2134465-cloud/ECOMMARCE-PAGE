@@ -29,7 +29,7 @@ export default function CheckoutModal({
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const generatedId = `AET-${Math.floor(100000 + Math.random() * 900000)}`;
+    const generatedId = `MH-${Math.floor(100000 + Math.random() * 900000)}`;
     setOrderId(generatedId);
     setStep('success');
     onClearCart();

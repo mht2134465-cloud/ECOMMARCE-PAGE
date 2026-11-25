@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Play, Pause, ArrowRight, Check } from 'lucide-react';
+import { Play, Pause, ArrowRight, Check, Activity } from 'lucide-react';
 import { CURRENCIES } from '../data/products';
 
 export default function HeroSection({
@@ -77,7 +77,7 @@ export default function HeroSection({
   };
 
   return (
-    <section className="relative pt-12 pb-20 md:py-24 border-b border-[#efe9de]/[0.08]">
+    <section className="relative pt-12 pb-20 md:py-24 border-b border-[#efe9de]/[0.08] animate-fade-rise">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
@@ -87,7 +87,7 @@ export default function HeroSection({
             {/* Context meta tag */}
             <div className="inline-flex items-center gap-2 text-xs text-[#aaa398]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#c59b4b]"></span>
-              <span className="font-mono-nums">Studio series • Batch 04</span>
+              <span className="font-mono-nums">MH Technologies • Batch 04</span>
               <span className="text-[#8a847a]">•</span>
               <span>Serialized edition of 500</span>
             </div>
@@ -98,7 +98,7 @@ export default function HeroSection({
                 Sound as architecture
               </h1>
               <p className="text-base sm:text-lg text-[#aaa398] font-normal leading-relaxed max-w-lg">
-                The {product.name}. Machined from a single block of aerospace aluminum with hand-matched planar magnetic diaphragms. Pure acoustic truth for mastering engineers and dedicated listeners.
+                The {product.name}. Engineered by MH Technologies from a single block of aerospace 6061-T6 aluminum with hand-matched planar magnetic diaphragms. Pure acoustic truth for mastering engineers and dedicated listeners.
               </p>
             </div>
 
@@ -106,22 +106,22 @@ export default function HeroSection({
             <div className="space-y-2 pt-1">
               <div className="flex items-center justify-between max-w-xs text-xs text-[#8a847a]">
                 <span>Chassis finish</span>
-                <span className="text-[#efe9de]">{currentFinish.name}</span>
+                <span className="text-[#efe9de] transition-colors duration-200">{currentFinish.name}</span>
               </div>
               <div className="flex items-center gap-2.5">
                 {product.finishes.map((finish, idx) => (
                   <button
                     key={finish.id}
                     onClick={() => setActiveFinishIndex(idx)}
-                    className={`p-1 rounded-full border transition-[border-color] ${
+                    className={`p-1 rounded-full border transition-all duration-200 ${
                       activeFinishIndex === idx
-                        ? 'border-[#efe9de]'
-                        : 'border-[#efe9de]/20 hover:border-[#efe9de]/40'
+                        ? 'border-[#efe9de] scale-110'
+                        : 'border-[#efe9de]/20 hover:border-[#efe9de]/50'
                     }`}
                     title={finish.name}
                   >
                     <span
-                      className="block w-5 h-5 rounded-full"
+                      className="block w-5 h-5 rounded-full transition-transform duration-200"
                       style={{ backgroundColor: finish.colorHex }}
                     ></span>
                   </button>
@@ -133,7 +133,7 @@ export default function HeroSection({
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button
                 onClick={handleAdd}
-                className="btn-primary flex items-center justify-center gap-2.5 text-sm font-medium px-6 py-3 rounded-lg cursor-pointer"
+                className="btn-primary flex items-center justify-center gap-2.5 text-sm font-medium px-6 py-3 rounded-lg cursor-pointer group"
               >
                 {addedJustNow ? (
                   <>
@@ -144,7 +144,7 @@ export default function HeroSection({
                   <>
                     <span>Acquire {product.name}</span>
                     <span className="font-mono-nums font-semibold">({formattedPrice})</span>
-                    <ArrowRight className="w-4 h-4 ml-1" />
+                    <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-0.5 transition-transform" />
                   </>
                 )}
               </button>
@@ -182,20 +182,37 @@ export default function HeroSection({
           <div className="lg:col-span-6 flex flex-col items-center">
             
             {/* Image Box */}
-            <div className="relative w-full max-w-lg aspect-square rounded-xl bg-[#1c1a18] border border-[#efe9de]/[0.08] p-8 flex items-center justify-center overflow-hidden">
+            <div className="relative w-full max-w-lg aspect-square rounded-xl bg-[#1c1a18] border border-[#efe9de]/[0.08] p-8 flex items-center justify-center overflow-hidden transition-all duration-300">
               <img
+                key={currentFinish.id}
                 src={currentFinish.image}
                 alt={`${product.name} in ${currentFinish.name}`}
-                className="w-full h-full object-contain filter drop-shadow-md"
+                className="w-full h-full object-contain filter drop-shadow-md animate-fade-rise"
               />
 
               <div className="absolute top-4 left-4 bg-[#161513]/90 border border-[#efe9de]/10 px-2.5 py-1 rounded text-xs text-[#aaa398] font-mono-nums">
                 {currentFinish.name}
               </div>
 
-              <div className="absolute bottom-4 right-4 bg-[#161513]/90 border border-[#efe9de]/10 px-2.5 py-1 rounded text-xs text-[#aaa398] font-mono-nums">
-                Unit #084 / 500
+              <div className="absolute bottom-4 right-4 bg-[#161513]/90 border border-[#efe9de]/10 px-2.5 py-1 rounded text-xs text-[#aaa398] font-mono-nums flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span>Unit #084 / 500</span>
               </div>
+
+              {/* Dynamic SVG harmonic acoustic sine wave line along bottom when playing */}
+              {isPlayingAudio && (
+                <div className="absolute bottom-0 left-0 right-0 h-10 overflow-hidden pointer-events-none opacity-40">
+                  <svg className="w-full h-full" viewBox="0 0 400 40" preserveAspectRatio="none">
+                    <path
+                      d="M0 20 Q50 5, 100 20 T200 20 T300 20 T400 20"
+                      fill="none"
+                      stroke="#c59b4b"
+                      strokeWidth="1.5"
+                      className="animate-harmonic-wave"
+                    />
+                  </svg>
+                </div>
+              )}
             </div>
 
             {/* Listening Preview Console */}
@@ -203,9 +220,9 @@ export default function HeroSection({
               <div className="flex items-center gap-3">
                 <button
                   onClick={toggleAudioSimulation}
-                  className={`w-9 h-9 rounded-md flex items-center justify-center transition-colors cursor-pointer ${
+                  className={`w-9 h-9 rounded-md flex items-center justify-center transition-all duration-200 cursor-pointer ${
                     isPlayingAudio
-                      ? 'bg-[#efe9de] text-[#161513]'
+                      ? 'bg-[#efe9de] text-[#161513] shadow-md shadow-[#efe9de]/10'
                       : 'bg-[#262421] text-[#efe9de] hover:bg-[#312e2a]'
                   }`}
                   aria-label={isPlayingAudio ? 'Stop audition' : 'Start audition'}
@@ -218,8 +235,13 @@ export default function HeroSection({
                 </button>
 
                 <div className="text-left">
-                  <div className="text-xs font-medium text-[#efe9de]">
-                    Acoustic stage audition
+                  <div className="text-xs font-medium text-[#efe9de] flex items-center gap-1.5">
+                    <span>Acoustic stage audition</span>
+                    {isPlayingAudio && (
+                      <span className="text-[10px] text-emerald-400 font-mono-nums">
+                        96kHz Lossless
+                      </span>
+                    )}
                   </div>
                   <div className="text-xs text-[#8a847a]">
                     {isPlayingAudio ? 'Harmonic resonance active' : 'Click to preview acoustic staging'}
@@ -232,7 +254,7 @@ export default function HeroSection({
                 {[10, 18, 14, 22, 16, 20, 12, 16].map((h, i) => (
                   <div
                     key={i}
-                    className={`w-1 rounded-sm transition-[height] duration-150 ${
+                    className={`w-1 rounded-sm transition-[height,background-color] duration-150 ${
                       isPlayingAudio ? 'bg-[#c59b4b]' : 'bg-[#262421]'
                     }`}
                     style={{

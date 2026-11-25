@@ -61,11 +61,12 @@ export default function Navbar({
           {/* Center: Brand Wordmark */}
           <div className="text-center">
             <a href="#" className="inline-block group focus:outline-none">
-              <div className="text-lg font-medium tracking-[0.14em] text-[#efe9de] font-editorial uppercase">
-                Aether
+              <div className="text-base sm:text-lg font-medium tracking-[0.16em] text-[#efe9de] font-editorial uppercase flex items-center justify-center gap-1.5">
+                <span>MH</span>
+                <span className="font-sans font-light tracking-[0.2em] text-[#efe9de]">Technologies</span>
               </div>
-              <div className="text-[10px] tracking-[0.2em] text-[#8a847a] uppercase -mt-0.5">
-                Atelier Copenhagen
+              <div className="text-[9px] tracking-[0.28em] text-[#8a847a] uppercase -mt-0.5">
+                Acoustic Architecture • Copenhagen
               </div>
             </a>
           </div>
@@ -80,7 +81,7 @@ export default function Navbar({
                   <Search className="w-3.5 h-3.5 text-[#8a847a] mr-2 shrink-0" />
                   <input
                     type="text"
-                    placeholder="Search catalog"
+                    placeholder="Search systems"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     autoFocus
