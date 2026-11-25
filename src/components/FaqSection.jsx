@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { FAQS } from '../data/products';
 
 export default function FaqSection() {
@@ -10,43 +10,43 @@ export default function FaqSection() {
   };
 
   return (
-    <section className="py-20 bg-[#0e1014] border-b border-white/[0.08]">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
+    <section className="py-20 bg-[#161513] border-b border-[#efe9de]/[0.08]">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
         
-        <div className="text-center space-y-3 mb-12">
-          <div className="text-[11px] uppercase tracking-[0.25em] text-[#c7a762] font-semibold">
-            Transparency & Support
+        <div className="text-left space-y-2 mb-10">
+          <div className="text-xs text-[#8a847a]">
+            Customer guidance
           </div>
-          <h2 className="text-3xl font-light text-white font-display">
-            Frequently Asked Questions
+          <h2 className="text-3xl font-normal text-[#efe9de] font-editorial">
+            Frequently asked questions
           </h2>
-          <p className="text-sm text-neutral-400">
-            Clear terms regarding our global delivery, studio trial, and craftsmanship guarantee.
+          <p className="text-xs sm:text-sm text-[#aaa398]">
+            Terms regarding international delivery, trial periods, and service.
           </p>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {FAQS.map((faq, idx) => (
             <div
               key={idx}
-              className="bg-[#14161d] border border-white/[0.08] rounded-xl overflow-hidden transition-all"
+              className="bg-[#1c1a18] border border-[#efe9de]/[0.08] rounded-lg overflow-hidden transition-colors"
             >
               <button
                 onClick={() => toggle(idx)}
-                className="w-full px-6 py-4 flex items-center justify-between text-left gap-4 hover:bg-white/[0.02] transition-colors"
+                className="w-full px-5 py-3.5 flex items-center justify-between text-left gap-4 hover:bg-[#262421]/50 transition-colors"
               >
-                <span className="text-sm font-medium text-white">
+                <span className="text-xs font-medium text-[#efe9de]">
                   {faq.q}
                 </span>
                 <ChevronDown
-                  className={`w-4 h-4 text-neutral-400 transition-transform duration-200 shrink-0 ${
-                    openIndex === idx ? 'rotate-180 text-[#c7a762]' : ''
+                  className={`w-4 h-4 text-[#8a847a] transition-transform duration-150 shrink-0 ${
+                    openIndex === idx ? 'rotate-180 text-[#efe9de]' : ''
                   }`}
                 />
               </button>
 
               {openIndex === idx && (
-                <div className="px-6 pb-5 pt-1 text-xs text-neutral-300 leading-relaxed border-t border-white/[0.04]">
+                <div className="px-5 pb-4 pt-1 text-xs text-[#aaa398] leading-relaxed border-t border-[#efe9de]/[0.04]">
                   {faq.a}
                 </div>
               )}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Heart, Star, Eye, ShoppingBag, Check, SlidersHorizontal, ArrowUpDown } from 'lucide-react';
+import { Heart, Star, Eye, ShoppingBag, Check, ArrowUpDown } from 'lucide-react';
 import { CURRENCIES } from '../data/products';
 
 export default function ProductCatalog({
@@ -20,14 +20,13 @@ export default function ProductCatalog({
   const currInfo = CURRENCIES[currency] || CURRENCIES.USD;
 
   const categories = [
-    { id: 'all', label: 'All Systems' },
-    { id: 'over-ear', label: 'Studio Over-Ear' },
-    { id: 'in-ear', label: 'Ceramic In-Ear' },
-    { id: 'architectural', label: 'Architectural Audio' },
-    { id: 'amps-docks', label: 'Amplifiers & Docks' }
+    { id: 'all', label: 'All instruments' },
+    { id: 'over-ear', label: 'Studio over-ear' },
+    { id: 'in-ear', label: 'Ceramic in-ear' },
+    { id: 'architectural', label: 'Architectural audio' },
+    { id: 'amps-docks', label: 'Amplifiers & docks' }
   ];
 
-  // Filter products by category and search
   const filteredProducts = products.filter((item) => {
     const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
     const matchesSearch =
@@ -38,7 +37,6 @@ export default function ProductCatalog({
     return matchesCategory && matchesSearch;
   });
 
-  // Sort products
   const sortedProducts = [...filteredProducts].sort((a, b) => {
     if (sortBy === 'price-asc') return a.price - b.price;
     if (sortBy === 'price-desc') return b.price - a.price;
@@ -56,54 +54,54 @@ export default function ProductCatalog({
     setAddedIds((prev) => ({ ...prev, [product.id]: true }));
     setTimeout(() => {
       setAddedIds((prev) => ({ ...prev, [product.id]: false }));
-    }, 1800);
+    }, 1600);
   };
 
   return (
-    <section id="catalog" className="py-20 border-b border-white/[0.08] relative">
+    <section id="catalog" className="py-20 border-b border-[#efe9de]/[0.08] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 text-left">
-          <div className="space-y-3">
-            <div className="text-[11px] uppercase tracking-[0.25em] text-[#c7a762] font-semibold">
-              The Permanent Atelier Collection
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 text-left">
+          <div className="space-y-2">
+            <div className="text-xs text-[#8a847a]">
+              The collection
             </div>
-            <h2 className="text-3xl sm:text-4xl font-light text-white font-display tracking-tight">
-              Acoustic Instruments & Monitors
+            <h2 className="text-3xl sm:text-4xl font-normal text-[#efe9de] font-editorial tracking-tight">
+              Acoustic instruments and monitors
             </h2>
-            <p className="text-sm text-neutral-400 max-w-xl">
-              Precision fabricated in limited allocations. Every piece is individually measured, hand-calibrated, and documented with an archival frequency response certificate.
+            <p className="text-xs sm:text-sm text-[#aaa398] max-w-lg">
+              Fabricated in limited numbered runs. Each instrument is individually measured, matched, and accompanied by an archival calibration sheet.
             </p>
           </div>
 
           {/* Sort Dropdown */}
           <div className="flex items-center gap-2 self-start md:self-end">
-            <ArrowUpDown className="w-3.5 h-3.5 text-neutral-400" />
-            <span className="text-xs text-neutral-400">Sort by:</span>
+            <ArrowUpDown className="w-3.5 h-3.5 text-[#8a847a]" />
+            <span className="text-xs text-[#8a847a]">Sort</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="bg-[#14161c] border border-white/10 text-xs text-white rounded-md px-2.5 py-1.5 focus:outline-none focus:border-[#c7a762]"
+              className="bg-[#1c1a18] border border-[#efe9de]/10 text-xs text-[#efe9de] rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#efe9de]/30"
             >
-              <option value="featured">Featured Allocation</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-              <option value="rating">Acoustic Rating</option>
+              <option value="featured">Featured allocation</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="rating">Rating</option>
             </select>
           </div>
         </div>
 
-        {/* Category Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 no-scrollbar">
+        {/* Category Tabs */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-8 no-scrollbar">
           {categories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => onSelectCategory(cat.id)}
-              className={`px-4 py-2 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition-all ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-normal whitespace-nowrap transition-colors ${
                 selectedCategory === cat.id
-                  ? 'bg-white text-black shadow-md'
-                  : 'bg-[#14161c] text-neutral-300 hover:text-white border border-white/[0.08] hover:border-white/20'
+                  ? 'bg-[#262421] text-[#efe9de] border border-[#efe9de]/15'
+                  : 'bg-transparent text-[#aaa398] hover:text-[#efe9de] border border-transparent'
               }`}
             >
               {cat.label}
@@ -113,39 +111,34 @@ export default function ProductCatalog({
 
         {/* Product Grid */}
         {sortedProducts.length === 0 ? (
-          <div className="py-20 text-center bg-[#121418] rounded-xl border border-white/[0.06]">
-            <p className="text-neutral-400 text-sm">No acoustic systems matched your filter query.</p>
+          <div className="py-20 text-center bg-[#1c1a18] rounded-xl border border-[#efe9de]/[0.08]">
+            <p className="text-xs text-[#aaa398]">No instruments matched your filter criteria.</p>
             <button
-              onClick={() => {
-                onSelectCategory('all');
-              }}
-              className="mt-4 text-xs text-[#c7a762] underline underline-offset-4"
+              onClick={() => onSelectCategory('all')}
+              className="mt-3 text-xs text-[#efe9de] underline underline-offset-4"
             >
-              Reset Filters
+              Reset filters
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {sortedProducts.map((product) => {
               const activeFinish = selectedFinishes[product.id] || product.finishes[0];
               const isWishlisted = wishlist.includes(product.id);
               const priceFormatted = `${currInfo.symbol}${Math.round(product.price * currInfo.rate)}`;
-              const origPriceFormatted = product.originalPrice
-                ? `${currInfo.symbol}${Math.round(product.originalPrice * currInfo.rate)}`
-                : null;
               const isAdded = addedIds[product.id];
 
               return (
                 <div
                   key={product.id}
-                  className="atelier-card rounded-2xl overflow-hidden flex flex-col group relative"
+                  className="atelier-card flex flex-col group relative overflow-hidden"
                 >
                   {/* Top Image Frame */}
-                  <div className="relative aspect-[4/3] bg-gradient-to-b from-[#181a20] to-[#121418] p-6 flex items-center justify-center overflow-hidden border-b border-white/[0.06]">
+                  <div className="relative aspect-[4/3] bg-[#12110f] p-6 flex items-center justify-center border-b border-[#efe9de]/[0.06]">
                     
                     {/* Badge */}
-                    <div className="absolute top-4 left-4 z-10">
-                      <span className="text-[10px] tracking-wider uppercase font-semibold text-neutral-200 bg-[#0e1014]/90 border border-white/10 px-2.5 py-1 rounded-full">
+                    <div className="absolute top-3.5 left-3.5 z-10">
+                      <span className="text-[11px] text-[#aaa398] bg-[#1c1a18]/90 border border-[#efe9de]/10 px-2 py-0.5 rounded font-mono-nums">
                         {product.badge}
                       </span>
                     </div>
@@ -153,12 +146,12 @@ export default function ProductCatalog({
                     {/* Wishlist Button */}
                     <button
                       onClick={() => onToggleWishlist(product.id)}
-                      className={`absolute top-4 right-4 z-10 p-2 rounded-full backdrop-blur-md transition-all ${
+                      className={`absolute top-3.5 right-3.5 z-10 p-1.5 rounded-md transition-colors ${
                         isWishlisted
-                          ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40'
-                          : 'bg-[#0e1014]/80 text-neutral-400 hover:text-white border border-white/10'
+                          ? 'bg-[#1c1a18] text-[#c59b4b] border border-[#efe9de]/20'
+                          : 'bg-[#1c1a18]/70 text-[#8a847a] hover:text-[#efe9de] border border-[#efe9de]/10'
                       }`}
-                      aria-label="Save to Wishlist"
+                      aria-label="Save to wishlist"
                     >
                       <Heart className={`w-3.5 h-3.5 ${isWishlisted ? 'fill-current' : ''}`} />
                     </button>
@@ -167,67 +160,65 @@ export default function ProductCatalog({
                     <img
                       src={activeFinish.image}
                       alt={product.name}
-                      className="w-full h-full object-contain filter drop-shadow-lg group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-contain filter drop-shadow-sm"
                     />
 
                     {/* Quick View Hover Trigger */}
                     <button
                       onClick={() => onOpenQuickView(product)}
-                      className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-[#0c0d10]/90 backdrop-blur-md border border-white/20 text-white text-xs px-3.5 py-1.5 rounded-full flex items-center gap-1.5 hover:bg-black"
+                      className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 opacity-0 group-hover:opacity-100 transition-opacity bg-[#161513]/90 border border-[#efe9de]/15 text-[#efe9de] text-xs px-3 py-1 rounded-md flex items-center gap-1.5"
                     >
                       <Eye className="w-3.5 h-3.5" />
-                      <span>Quick View</span>
+                      <span>Quick view</span>
                     </button>
                   </div>
 
                   {/* Card Content */}
-                  <div className="p-6 flex flex-col flex-1 justify-between text-left space-y-4">
+                  <div className="p-5 flex flex-col flex-1 justify-between text-left space-y-4">
                     
-                    <div className="space-y-2">
+                    <div className="space-y-1.5">
                       {/* Rating & Stock */}
-                      <div className="flex items-center justify-between text-xs">
-                        <div className="flex items-center gap-1 text-[#c7a762]">
-                          <Star className="w-3.5 h-3.5 fill-current" />
-                          <span className="font-semibold text-white font-mono-nums">{product.rating}</span>
-                          <span className="text-neutral-500">({product.reviewsCount})</span>
+                      <div className="flex items-center justify-between text-xs text-[#8a847a]">
+                        <div className="flex items-center gap-1">
+                          <Star className="w-3 h-3 text-[#c59b4b] fill-current" />
+                          <span className="font-mono-nums text-[#efe9de]">{product.rating}</span>
+                          <span>({product.reviewsCount})</span>
                         </div>
-                        <div className="text-[11px] text-neutral-400 font-mono-nums">
-                          Only {product.stockCount} in batch
+                        <div className="font-mono-nums">
+                          {product.stockCount} units remaining
                         </div>
                       </div>
 
                       {/* Title & Tagline */}
                       <div>
-                        <h3 className="text-lg font-medium text-white group-hover:text-[#c7a762] transition-colors">
+                        <h3 className="text-base font-medium text-[#efe9de]">
                           {product.name}
                         </h3>
-                        <p className="text-xs text-neutral-400 line-clamp-1 mt-0.5">
+                        <p className="text-xs text-[#8a847a] line-clamp-1">
                           {product.tagline}
                         </p>
                       </div>
 
-                      <p className="text-xs text-neutral-400 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-[#aaa398] line-clamp-2 leading-relaxed pt-1">
                         {product.description}
                       </p>
                     </div>
 
                     {/* Bottom Area: Finishes, Price & CTA */}
-                    <div className="space-y-4 pt-3 border-t border-white/[0.06]">
+                    <div className="space-y-3 pt-3 border-t border-[#efe9de]/[0.06]">
                       
                       {/* Color Finish Picker */}
-                      <div className="flex items-center justify-between">
-                        <span className="text-[11px] text-neutral-400">
-                          {activeFinish.name}
-                        </span>
+                      <div className="flex items-center justify-between text-xs text-[#8a847a]">
+                        <span>{activeFinish.name}</span>
                         <div className="flex items-center gap-1.5">
                           {product.finishes.map((f) => (
                             <button
                               key={f.id}
                               onClick={() => handleFinishChange(product.id, f)}
-                              className={`w-4 h-4 rounded-full border transition-all ${
+                              className={`w-3.5 h-3.5 rounded-full border transition-[border-color] ${
                                 activeFinish.id === f.id
-                                  ? 'border-[#c7a762] scale-125'
-                                  : 'border-white/20 hover:border-white/50'
+                                  ? 'border-[#efe9de]'
+                                  : 'border-[#efe9de]/20 hover:border-[#efe9de]/40'
                               }`}
                               style={{ backgroundColor: f.colorHex }}
                               title={f.name}
@@ -236,25 +227,18 @@ export default function ProductCatalog({
                         </div>
                       </div>
 
-                      {/* Price & Add to Cart button */}
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-base font-semibold text-white font-mono-nums">
-                            {priceFormatted}
-                          </span>
-                          {origPriceFormatted && (
-                            <span className="text-xs text-neutral-500 line-through font-mono-nums">
-                              {origPriceFormatted}
-                            </span>
-                          )}
+                      {/* Price & Add to Bag */}
+                      <div className="flex items-center justify-between gap-3 pt-1">
+                        <div className="text-sm font-semibold text-[#efe9de] font-mono-nums">
+                          {priceFormatted}
                         </div>
 
                         <button
                           onClick={() => handleAdd(product)}
-                          className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+                          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                             isAdded
-                              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                              : 'bg-white/[0.07] hover:bg-[#c7a762] hover:text-black text-white border border-white/10'
+                              ? 'bg-[#262421] text-[#efe9de] border border-[#efe9de]/20'
+                              : 'btn-primary'
                           }`}
                         >
                           {isAdded ? (

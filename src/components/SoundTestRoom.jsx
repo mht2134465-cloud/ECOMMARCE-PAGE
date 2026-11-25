@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Play, Pause, Volume2, Sliders, Music, Radio, Disc } from 'lucide-react';
+import { Play, Pause } from 'lucide-react';
 
-export default function SoundTestRoom({ onAddToCart, product }) {
+export default function SoundTestRoom() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [activeProfile, setActiveProfile] = useState('symphony');
   const [soundstageMode, setSoundstageMode] = useState('binaural');
@@ -11,27 +11,27 @@ export default function SoundTestRoom({ onAddToCart, product }) {
   const profiles = [
     {
       id: 'symphony',
-      name: 'Orchestral Dynamic Range',
-      tempo: 'Mahler No. 2 • High Dynamic Contrast',
+      name: 'Orchestral dynamic range',
+      tempo: 'Mahler No. 2 • High dynamic contrast',
       desc: 'Reveals the transient attack of kettle drums and high string shimmer without phase cancellation.',
-      frequencies: [65.4, 130.8, 196.0, 392.0, 659.25], // C2, C3, G3, G4, E5
-      spectrum: { sub: 'Visceral 22Hz', mids: 'Layered Woodwinds', air: 'Open Air 48kHz' }
+      frequencies: [65.4, 130.8, 196.0, 392.0, 659.25],
+      spectrum: { sub: '22 Hz sub-bass', air: '48 kHz air band' }
     },
     {
       id: 'jazz',
-      name: 'Nordic Jazz Trio',
-      tempo: 'Double Bass, Felt Piano & Brush Cymbals',
+      name: 'Nordic jazz trio',
+      tempo: 'Double bass, felt piano and brush cymbals',
       desc: 'Tests woody tactile pluck of upright bass and immediate snare decay in an intimate acoustic room.',
-      frequencies: [98.0, 146.8, 220.0, 329.6, 440.0], // G2, D3, A3, E4, A4
-      spectrum: { sub: 'Tactile String Pluck', mids: 'Rich Piano Resonance', air: 'Brushed Brass Metal' }
+      frequencies: [98.0, 146.8, 220.0, 329.6, 440.0],
+      spectrum: { sub: 'Tactile string pluck', air: 'Brushed brass' }
     },
     {
       id: 'electronic',
-      name: 'Electronic Master Tape',
-      tempo: 'Analogue Synthesizers & Sub-Bass Transient',
-      desc: 'Tests sub-bass speed and impulse response without muddy distortion or thermal compression.',
-      frequencies: [55.0, 110.0, 220.0, 330.0, 550.0], // A1, A2, A3, E4, C#5
-      spectrum: { sub: 'Tight Sub-Bass Slam', mids: 'Crisp Analogue Sawtooth', air: 'Pristine Transient Edges' }
+      name: 'Analogue synthesizer master',
+      tempo: 'Fast square waves and transient control',
+      desc: 'Tests sub-bass speed and impulse response without thermal driver compression.',
+      frequencies: [55.0, 110.0, 220.0, 330.0, 550.0],
+      spectrum: { sub: 'Tight sub-bass', air: 'Pristine edges' }
     }
   ];
 
@@ -41,14 +41,14 @@ export default function SoundTestRoom({ onAddToCart, product }) {
     if (audioContextRef.current) {
       try {
         oscillatorsRef.current.forEach((node) => {
-          node.gain.gain.exponentialRampToValueAtTime(0.0001, audioContextRef.current.currentTime + 0.3);
-          setTimeout(() => node.osc.stop(), 350);
+          node.gain.gain.exponentialRampToValueAtTime(0.0001, audioContextRef.current.currentTime + 0.2);
+          setTimeout(() => node.osc.stop(), 250);
         });
         setTimeout(() => {
           if (audioContextRef.current?.state !== 'closed') {
             audioContextRef.current.close();
           }
-        }, 400);
+        }, 300);
       } catch (e) {}
     }
     oscillatorsRef.current = [];
@@ -69,7 +69,7 @@ export default function SoundTestRoom({ onAddToCart, product }) {
 
       const masterGain = ctx.createGain();
       masterGain.gain.setValueAtTime(0.001, ctx.currentTime);
-      masterGain.gain.exponentialRampToValueAtTime(0.06, ctx.currentTime + 0.8);
+      masterGain.gain.exponentialRampToValueAtTime(0.05, ctx.currentTime + 0.6);
       masterGain.connect(ctx.destination);
 
       const oscNodes = profile.frequencies.map((freq, idx) => {
@@ -87,7 +87,6 @@ export default function SoundTestRoom({ onAddToCart, product }) {
       oscillatorsRef.current = oscNodes;
       setIsPlaying(true);
     } catch (e) {
-      console.log('AudioContext playback error', e);
       setIsPlaying(true);
     }
   };
@@ -114,95 +113,82 @@ export default function SoundTestRoom({ onAddToCart, product }) {
   }, []);
 
   return (
-    <section id="listening-room" className="py-24 bg-[#0e1015] border-b border-white/[0.08] relative">
+    <section id="listening-room" className="py-24 bg-[#161513] border-b border-[#efe9de]/[0.08] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center space-y-3 mb-14 max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-[#c7a762] font-semibold">
-            <Radio className="w-3.5 h-3.5" />
-            <span>Virtual Acoustic Salon</span>
+        <div className="text-center space-y-2 mb-12 max-w-xl mx-auto">
+          <div className="text-xs text-[#8a847a]">
+            Audition room
           </div>
-          <h2 className="text-3xl sm:text-4xl font-light text-white font-display">
-            The Interactive Listening Room
+          <h2 className="text-3xl sm:text-4xl font-normal text-[#efe9de] font-editorial">
+            The listening room
           </h2>
-          <p className="text-sm text-neutral-400">
-            Preview how planar magnetic architecture renders harmonic transients across diverse mastering sources.
+          <p className="text-xs sm:text-sm text-[#aaa398]">
+            Simulate how planar architecture renders transients and decay across diverse mastering sources.
           </p>
         </div>
 
         {/* Listening Station Console */}
-        <div className="max-w-4xl mx-auto bg-[#14161d] border border-white/[0.09] rounded-2xl p-6 sm:p-10 shadow-2xl text-left">
+        <div className="max-w-3xl mx-auto bg-[#1c1a18] border border-[#efe9de]/[0.08] rounded-xl p-6 sm:p-8 text-left">
           
           {/* Top Console Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.07]">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#efe9de]/[0.06]">
+            <div className="flex items-center gap-3.5">
               <button
                 onClick={handleTogglePlay}
-                className={`w-14 h-14 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                className={`w-11 h-11 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
                   isPlaying
-                    ? 'bg-[#c7a762] text-black shadow-lg shadow-[#c7a762]/30'
-                    : 'bg-white text-black hover:bg-neutral-200'
+                    ? 'bg-[#efe9de] text-[#161513]'
+                    : 'bg-[#262421] text-[#efe9de] hover:bg-[#312e2a]'
                 }`}
-                aria-label={isPlaying ? 'Pause Track' : 'Play Track'}
+                aria-label={isPlaying ? 'Pause' : 'Play'}
               >
-                {isPlaying ? <Pause className="w-6 h-6 fill-current" /> : <Play className="w-6 h-6 fill-current ml-0.5" />}
+                {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current ml-0.5" />}
               </button>
 
               <div>
-                <div className="text-base font-medium text-white flex items-center gap-2">
-                  <span>{currentProfile.name}</span>
-                  {isPlaying && (
-                    <span className="text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-mono">
-                      LIVE STREAMING 32-BIT
-                    </span>
-                  )}
+                <div className="text-sm font-medium text-[#efe9de]">
+                  {currentProfile.name}
                 </div>
-                <div className="text-xs text-neutral-400 mt-0.5">
+                <div className="text-xs text-[#8a847a] mt-0.5">
                   {currentProfile.tempo}
                 </div>
               </div>
             </div>
 
             {/* Soundstage Selector */}
-            <div className="flex items-center gap-1.5 bg-[#0b0c0e] p-1.5 rounded-lg border border-white/10 self-start sm:self-auto">
-              <span className="text-[11px] text-neutral-400 px-2 hidden md:inline">Acoustic Stage:</span>
-              {['studio', 'binaural', 'open-field'].map((mode) => (
+            <div className="flex items-center gap-1 bg-[#12110f] p-1 rounded-lg border border-[#efe9de]/[0.06] self-start sm:self-auto">
+              {['studio', 'binaural', 'open field'].map((mode) => (
                 <button
                   key={mode}
                   onClick={() => setSoundstageMode(mode)}
-                  className={`px-2.5 py-1 text-xs rounded capitalize transition-all ${
+                  className={`px-2.5 py-1 text-xs rounded capitalize transition-colors ${
                     soundstageMode === mode
-                      ? 'bg-[#1e222a] text-[#c7a762] font-medium border border-white/10'
-                      : 'text-neutral-400 hover:text-white'
+                      ? 'bg-[#262421] text-[#efe9de]'
+                      : 'text-[#8a847a] hover:text-[#efe9de]'
                   }`}
                 >
-                  {mode.replace('-', ' ')}
+                  {mode}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Equalizer Visualizer Spectrum */}
-          <div className="py-8 border-b border-white/[0.07]">
-            <div className="flex items-end justify-between gap-1 sm:gap-2 h-24 sm:h-32 px-2 bg-[#0c0d11] rounded-xl p-4 border border-white/[0.05]">
-              {Array.from({ length: 28 }).map((_, i) => {
-                const baseH = [18, 25, 45, 60, 85, 95, 75, 55, 40, 30, 48, 70, 88, 92, 65, 45, 35, 50, 75, 80, 60, 42, 30, 22, 18, 14, 10, 8][i] || 20;
+          {/* Equalizer Spectrum */}
+          <div className="py-6 border-b border-[#efe9de]/[0.06]">
+            <div className="flex items-end justify-between gap-1 h-20 px-2 bg-[#12110f] rounded-lg p-3 border border-[#efe9de]/[0.04]">
+              {Array.from({ length: 24 }).map((_, i) => {
+                const baseH = [15, 24, 40, 60, 80, 90, 70, 50, 35, 25, 45, 65, 80, 85, 60, 40, 30, 45, 65, 70, 50, 35, 20, 12][i] || 20;
                 const animatedHeight = isPlaying
-                  ? Math.max(8, (baseH * (1 + Math.sin((i + Date.now() / 150) * 0.5) * 0.4)))
-                  : 6;
+                  ? Math.max(6, (baseH * (1 + Math.sin((i + Date.now() / 200) * 0.4) * 0.35)))
+                  : 4;
 
                 return (
-                  <div key={i} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                  <div key={i} className="flex-1 flex flex-col items-center h-full justify-end">
                     <div
-                      className={`w-full max-w-[8px] rounded-t transition-all duration-150 ${
-                        isPlaying
-                          ? i > 20
-                            ? 'bg-[#e5c07b]'
-                            : i > 8
-                            ? 'bg-[#c7a762]'
-                            : 'bg-[#9f8144]'
-                          : 'bg-white/10'
+                      className={`w-full max-w-[6px] rounded-xs transition-[height] duration-150 ${
+                        isPlaying ? (i > 14 ? 'bg-[#c59b4b]' : 'bg-[#efe9de]') : 'bg-[#262421]'
                       }`}
                       style={{ height: `${animatedHeight}%` }}
                     ></div>
@@ -211,37 +197,32 @@ export default function SoundTestRoom({ onAddToCart, product }) {
               })}
             </div>
             
-            <div className="flex justify-between text-[10px] text-neutral-500 font-mono mt-2 px-2">
-              <span>20 Hz (Sub-Bass)</span>
-              <span>1 kHz (Vocal Presence)</span>
-              <span>10 kHz (Brilliance)</span>
-              <span>54 kHz (Ultrasonic Air)</span>
+            <div className="flex justify-between text-[11px] text-[#8a847a] font-mono-nums mt-2 px-1">
+              <span>20 Hz</span>
+              <span>1 kHz</span>
+              <span>10 kHz</span>
+              <span>54 kHz</span>
             </div>
           </div>
 
           {/* Preset Selector Grid */}
-          <div className="pt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="pt-6 grid grid-cols-1 md:grid-cols-3 gap-3">
             {profiles.map((p) => (
               <button
                 key={p.id}
                 onClick={() => handleSelectProfile(p)}
-                className={`p-4 rounded-xl text-left border transition-all cursor-pointer ${
+                className={`p-3.5 rounded-lg text-left border transition-colors cursor-pointer ${
                   activeProfile === p.id
-                    ? 'bg-[#1a1d25] border-[#c7a762]/50 text-white'
-                    : 'bg-[#0e1014] border-white/[0.06] text-neutral-400 hover:border-white/20 hover:text-white'
+                    ? 'bg-[#262421] border-[#efe9de]/20 text-[#efe9de]'
+                    : 'bg-[#12110f] border-[#efe9de]/[0.06] text-[#aaa398] hover:border-[#efe9de]/15'
                 }`}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-white">{p.name}</span>
-                  {activeProfile === p.id && (
-                    <span className="w-2 h-2 rounded-full bg-[#c7a762]"></span>
-                  )}
-                </div>
-                <p className="text-[11px] text-neutral-400 mt-2 line-clamp-2 leading-relaxed">
+                <div className="text-xs font-medium text-[#efe9de]">{p.name}</div>
+                <p className="text-xs text-[#8a847a] mt-1.5 line-clamp-2 leading-relaxed">
                   {p.desc}
                 </p>
-                <div className="mt-3 pt-2 border-t border-white/[0.06] text-[10px] text-neutral-400 font-mono">
-                  {p.spectrum.sub} • {p.spectrum.air}
+                <div className="mt-3 text-[10px] text-[#8a847a] font-mono-nums">
+                  {p.spectrum.sub}
                 </div>
               </button>
             ))}

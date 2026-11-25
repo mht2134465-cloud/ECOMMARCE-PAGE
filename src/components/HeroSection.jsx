@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Volume2, VolumeX, Play, Pause, ArrowRight, ShieldCheck, Sparkles, Check } from 'lucide-react';
+import { Play, Pause, ArrowRight, Check } from 'lucide-react';
 import { CURRENCIES } from '../data/products';
 
 export default function HeroSection({
@@ -10,7 +10,6 @@ export default function HeroSection({
 }) {
   const [activeFinishIndex, setActiveFinishIndex] = useState(0);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const [audioMode, setAudioMode] = useState('Studio Reference');
   const [addedJustNow, setAddedJustNow] = useState(false);
   const audioContextRef = useRef(null);
   const oscillatorNodesRef = useRef([]);
@@ -19,7 +18,6 @@ export default function HeroSection({
   const currInfo = CURRENCIES[currency] || CURRENCIES.USD;
   const formattedPrice = `${currInfo.symbol}${Math.round(product.price * currInfo.rate)}`;
 
-  // Web Audio API ambient acoustic chord synthesis (warm, pleasant audiophile tone)
   const toggleAudioSimulation = () => {
     if (isPlayingAudio) {
       stopAudio();
@@ -36,11 +34,10 @@ export default function HeroSection({
       const ctx = new AudioContext();
       audioContextRef.current = ctx;
 
-      // Create warm minor 9th / ambient chord: A2 (110Hz), E3 (164.8Hz), C#4 (277.2Hz), G#4 (415.3Hz)
       const frequencies = [110, 164.81, 277.18, 415.30];
       const masterGain = ctx.createGain();
       masterGain.gain.setValueAtTime(0.001, ctx.currentTime);
-      masterGain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 1.2);
+      masterGain.gain.exponentialRampToValueAtTime(0.07, ctx.currentTime + 1.0);
       masterGain.connect(ctx.destination);
 
       const oscs = frequencies.map((freq, i) => {
@@ -58,8 +55,7 @@ export default function HeroSection({
       oscillatorNodesRef.current = { ctx, masterGain, oscs };
       setIsPlayingAudio(true);
     } catch (e) {
-      console.log('AudioContext not supported or permitted', e);
-      setIsPlayingAudio(true); // fallback visual animation
+      setIsPlayingAudio(true);
     }
   };
 
@@ -67,10 +63,8 @@ export default function HeroSection({
     if (oscillatorNodesRef.current?.masterGain && audioContextRef.current) {
       try {
         const { masterGain, ctx } = oscillatorNodesRef.current;
-        masterGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.5);
-        setTimeout(() => {
-          ctx.close();
-        }, 500);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.3);
+        setTimeout(() => ctx.close(), 350);
       } catch (e) {}
     }
     setIsPlayingAudio(false);
@@ -79,59 +73,55 @@ export default function HeroSection({
   const handleAdd = () => {
     onAddToCart(product, currentFinish);
     setAddedJustNow(true);
-    setTimeout(() => setAddedJustNow(false), 2000);
+    setTimeout(() => setAddedJustNow(false), 1600);
   };
 
   return (
-    <section className="relative overflow-hidden pt-10 pb-20 md:py-24 border-b border-white/[0.08]">
-      {/* Subtle architectural background gradients (no slop, purely ambient) */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-gradient-to-b from-[#c7a762]/[0.04] via-transparent to-transparent blur-3xl pointer-events-none"></div>
-
+    <section className="relative pt-12 pb-20 md:py-24 border-b border-[#efe9de]/[0.08]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
-          {/* Left Column: Editorial Storytelling & Action */}
-          <div className="lg:col-span-6 space-y-7 text-left">
+          {/* Left: Text & Action */}
+          <div className="lg:col-span-6 space-y-8 text-left">
             
-            {/* Meta badge */}
-            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.09] text-[11px] uppercase tracking-[0.2em] text-[#c7a762]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#c7a762]"></span>
-              <span>{product.badge}</span>
-              <span className="text-neutral-500">•</span>
-              <span className="text-neutral-400">Strictly 500 Serialized Units</span>
+            {/* Context meta tag */}
+            <div className="inline-flex items-center gap-2 text-xs text-[#aaa398]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#c59b4b]"></span>
+              <span className="font-mono-nums">Studio series • Batch 04</span>
+              <span className="text-[#8a847a]">•</span>
+              <span>Serialized edition of 500</span>
             </div>
 
-            {/* Headline */}
-            <div className="space-y-3">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-white font-display leading-[1.08]">
-                Sound as <br />
-                <span className="font-serif italic font-normal text-neutral-100">Pure Architecture</span>
+            {/* Headline & Subhead */}
+            <div className="space-y-4">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#efe9de] font-editorial leading-[1.05]">
+                Sound as architecture
               </h1>
-              <p className="text-base sm:text-lg text-neutral-400 font-normal leading-relaxed max-w-xl">
-                The <strong className="text-white font-medium">{product.name}</strong>. Precision-machined from single-billet aerospace 6061-T6 aluminum with hand-matched 50mm planar magnetic diaphragms. Pure acoustic truth.
+              <p className="text-base sm:text-lg text-[#aaa398] font-normal leading-relaxed max-w-lg">
+                The {product.name}. Machined from a single block of aerospace aluminum with hand-matched planar magnetic diaphragms. Pure acoustic truth for mastering engineers and dedicated listeners.
               </p>
             </div>
 
-            {/* Color Finish Selector */}
-            <div className="space-y-2.5 pt-2">
-              <div className="flex items-center justify-between max-w-xs text-xs text-neutral-400">
-                <span>Atelier Finish:</span>
-                <span className="text-white font-medium">{currentFinish.name}</span>
+            {/* Finish Selector */}
+            <div className="space-y-2 pt-1">
+              <div className="flex items-center justify-between max-w-xs text-xs text-[#8a847a]">
+                <span>Chassis finish</span>
+                <span className="text-[#efe9de]">{currentFinish.name}</span>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5">
                 {product.finishes.map((finish, idx) => (
                   <button
                     key={finish.id}
                     onClick={() => setActiveFinishIndex(idx)}
-                    className={`relative p-1 rounded-full border transition-all ${
+                    className={`p-1 rounded-full border transition-[border-color] ${
                       activeFinishIndex === idx
-                        ? 'border-[#c7a762] scale-110'
-                        : 'border-white/20 hover:border-white/50'
+                        ? 'border-[#efe9de]'
+                        : 'border-[#efe9de]/20 hover:border-[#efe9de]/40'
                     }`}
                     title={finish.name}
                   >
                     <span
-                      className="block w-6 h-6 rounded-full shadow-inner"
+                      className="block w-5 h-5 rounded-full"
                       style={{ backgroundColor: finish.colorHex }}
                     ></span>
                   </button>
@@ -139,136 +129,116 @@ export default function HeroSection({
               </div>
             </div>
 
-            {/* Price & Primary CTAs */}
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            {/* Actions */}
+            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button
                 onClick={handleAdd}
-                className="flex items-center justify-center gap-3 bg-[#c7a762] hover:bg-[#d6b772] text-[#0c0d10] font-semibold text-sm px-7 py-3.5 rounded-lg shadow-lg hover:shadow-[#c7a762]/10 transition-all cursor-pointer group"
+                className="btn-primary flex items-center justify-center gap-2.5 text-sm font-medium px-6 py-3 rounded-lg cursor-pointer"
               >
                 {addedJustNow ? (
                   <>
-                    <Check className="w-4 h-4 text-black stroke-[3]" />
-                    <span>Added to Atelier Bag</span>
+                    <Check className="w-4 h-4 text-[#161513]" />
+                    <span>Added to bag</span>
                   </>
                 ) : (
                   <>
                     <span>Acquire {product.name}</span>
-                    <span className="font-mono-nums font-bold">({formattedPrice})</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                    <span className="font-mono-nums font-semibold">({formattedPrice})</span>
+                    <ArrowRight className="w-4 h-4 ml-1" />
                   </>
                 )}
               </button>
 
               <button
                 onClick={() => onOpenQuickView(product)}
-                className="flex items-center justify-center gap-2 bg-white/[0.05] hover:bg-white/[0.08] text-white border border-white/10 hover:border-white/20 text-sm font-medium px-5 py-3.5 rounded-lg transition-all"
+                className="btn-secondary text-sm font-normal px-5 py-3 rounded-lg"
               >
-                Inspect Engineering Specs
+                Specifications
               </button>
             </div>
 
-            {/* Acoustic Specs Pill Bar */}
-            <div className="grid grid-cols-3 gap-3 pt-4 border-t border-white/[0.07] max-w-xl text-left">
+            {/* Spec Bar */}
+            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-[#efe9de]/[0.08] max-w-lg text-left">
               <div>
-                <div className="text-[11px] text-neutral-500 uppercase tracking-wider">Acoustic Driver</div>
-                <div className="text-sm font-medium text-neutral-200 mt-0.5">50mm Planar</div>
-                <div className="text-[11px] text-neutral-500">1.5μm Membrane</div>
+                <div className="text-xs text-[#8a847a]">Transducer</div>
+                <div className="text-sm font-medium text-[#efe9de] mt-1 font-mono-nums">50mm planar</div>
+                <div className="text-xs text-[#aaa398]">1.5μm membrane</div>
               </div>
               <div>
-                <div className="text-[11px] text-neutral-500 uppercase tracking-wider">Frequency Scope</div>
-                <div className="text-sm font-medium text-neutral-200 mt-0.5">5 Hz – 54 kHz</div>
-                <div className="text-[11px] text-neutral-500">Ultra Hi-Res</div>
+                <div className="text-xs text-[#8a847a]">Frequency scope</div>
+                <div className="text-sm font-medium text-[#efe9de] mt-1 font-mono-nums">5 Hz — 54 kHz</div>
+                <div className="text-xs text-[#aaa398]">Calibrated curve</div>
               </div>
               <div>
-                <div className="text-[11px] text-neutral-500 uppercase tracking-wider">Chassis Billet</div>
-                <div className="text-sm font-medium text-neutral-200 mt-0.5">6061-T6 Alloy</div>
-                <div className="text-[11px] text-neutral-500">Zero Resonance</div>
+                <div className="text-xs text-[#8a847a]">Chassis alloy</div>
+                <div className="text-sm font-medium text-[#efe9de] mt-1 font-mono-nums">6061-T6 billet</div>
+                <div className="text-xs text-[#aaa398]">Zero resonance</div>
               </div>
             </div>
 
           </div>
 
-          {/* Right Column: Hero Visual & Interactive Sound Visualizer */}
+          {/* Right: Flagship Visual & Listening Audition */}
           <div className="lg:col-span-6 flex flex-col items-center">
             
-            {/* Main Stage Product Frame */}
-            <div className="relative w-full max-w-lg aspect-square rounded-2xl bg-gradient-to-b from-[#181a20] to-[#101216] border border-white/[0.08] p-6 sm:p-8 flex items-center justify-center shadow-2xl group overflow-hidden">
-              
-              {/* Subtle radial glow matching finish */}
-              <div
-                className="absolute inset-0 opacity-20 transition-all duration-700 pointer-events-none"
-                style={{
-                  background: `radial-gradient(circle at 50% 50%, ${currentFinish.colorHex} 0%, transparent 70%)`
-                }}
-              ></div>
-
-              {/* Product Photography */}
+            {/* Image Box */}
+            <div className="relative w-full max-w-lg aspect-square rounded-xl bg-[#1c1a18] border border-[#efe9de]/[0.08] p-8 flex items-center justify-center overflow-hidden">
               <img
                 src={currentFinish.image}
                 alt={`${product.name} in ${currentFinish.name}`}
-                className="w-full h-full object-contain relative z-10 filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.8)] transition-all duration-500 group-hover:scale-105"
+                className="w-full h-full object-contain filter drop-shadow-md"
               />
 
-              {/* Floating Finish Badge */}
-              <div className="absolute top-4 left-4 z-20 bg-[#0b0c0e]/80 backdrop-blur-md border border-white/10 px-3 py-1 rounded-full text-[11px] font-mono-nums text-neutral-300">
-                Finish: {currentFinish.name}
+              <div className="absolute top-4 left-4 bg-[#161513]/90 border border-[#efe9de]/10 px-2.5 py-1 rounded text-xs text-[#aaa398] font-mono-nums">
+                {currentFinish.name}
               </div>
 
-              {/* Floating Serialized Badge */}
-              <div className="absolute bottom-4 right-4 z-20 bg-[#0b0c0e]/80 backdrop-blur-md border border-white/10 px-3 py-1 rounded-full text-[11px] text-[#c7a762] flex items-center gap-1.5 font-mono">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                <span>Batch 04 • Unit #084/500</span>
+              <div className="absolute bottom-4 right-4 bg-[#161513]/90 border border-[#efe9de]/10 px-2.5 py-1 rounded text-xs text-[#aaa398] font-mono-nums">
+                Unit #084 / 500
               </div>
             </div>
 
-            {/* Interactive Listening Room Controller Strip */}
-            <div className="w-full max-w-lg mt-4 bg-[#14161c] border border-white/[0.08] rounded-xl p-4 flex items-center justify-between gap-4">
+            {/* Listening Preview Console */}
+            <div className="w-full max-w-lg mt-4 bg-[#1c1a18] border border-[#efe9de]/[0.08] rounded-lg p-3.5 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <button
                   onClick={toggleAudioSimulation}
-                  className={`w-10 h-10 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                  className={`w-9 h-9 rounded-md flex items-center justify-center transition-colors cursor-pointer ${
                     isPlayingAudio
-                      ? 'bg-[#c7a762] text-black shadow-lg shadow-[#c7a762]/20'
-                      : 'bg-white/10 hover:bg-white/20 text-white'
+                      ? 'bg-[#efe9de] text-[#161513]'
+                      : 'bg-[#262421] text-[#efe9de] hover:bg-[#312e2a]'
                   }`}
-                  aria-label={isPlayingAudio ? 'Pause Sound Preview' : 'Play Sound Preview'}
-                  title="Simulate acoustic stage"
+                  aria-label={isPlayingAudio ? 'Stop audition' : 'Start audition'}
                 >
                   {isPlayingAudio ? (
-                    <Pause className="w-4 h-4 fill-current" />
+                    <Pause className="w-3.5 h-3.5 fill-current" />
                   ) : (
-                    <Play className="w-4 h-4 fill-current ml-0.5" />
+                    <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                   )}
                 </button>
 
                 <div className="text-left">
-                  <div className="text-xs font-medium text-white flex items-center gap-2">
-                    <span>Acoustic Stage Audition</span>
-                    {isPlayingAudio && (
-                      <span className="text-[10px] text-emerald-400 font-mono tracking-wider animate-pulse">
-                        LIVE 96kHz
-                      </span>
-                    )}
+                  <div className="text-xs font-medium text-[#efe9de]">
+                    Acoustic stage audition
                   </div>
-                  <div className="text-[11px] text-neutral-400">
-                    {isPlayingAudio ? 'Lossless harmonic resonance active' : 'Click to hear acoustic staging simulation'}
+                  <div className="text-xs text-[#8a847a]">
+                    {isPlayingAudio ? 'Harmonic resonance active' : 'Click to preview acoustic staging'}
                   </div>
                 </div>
               </div>
 
-              {/* Live Spectrum Visualizer Bars */}
-              <div className="flex items-end gap-1 h-6 px-2">
-                {[12, 22, 16, 26, 18, 24, 14, 20].map((height, i) => (
+              {/* Quiet Spectrum Bars */}
+              <div className="flex items-end gap-1 h-5 px-1">
+                {[10, 18, 14, 22, 16, 20, 12, 16].map((h, i) => (
                   <div
                     key={i}
-                    className={`w-1 rounded-full transition-all duration-200 ${
-                      isPlayingAudio ? 'bg-[#c7a762]' : 'bg-white/20'
+                    className={`w-1 rounded-sm transition-[height] duration-150 ${
+                      isPlayingAudio ? 'bg-[#c59b4b]' : 'bg-[#262421]'
                     }`}
                     style={{
                       height: isPlayingAudio
-                        ? `${Math.max(4, (height * (1 + (i % 3) * 0.4)) % 24)}px`
-                        : '4px',
-                      transitionDelay: `${i * 40}ms`
+                        ? `${Math.max(4, (h * (1 + (i % 3) * 0.35)) % 20)}px`
+                        : '4px'
                     }}
                   ></div>
                 ))}
