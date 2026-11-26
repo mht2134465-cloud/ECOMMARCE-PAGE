@@ -11,7 +11,8 @@ export default function Navbar({
   setCurrency,
   searchQuery,
   setSearchQuery,
-  onSelectCategory
+  onSelectCategory,
+  onOpenDashboard
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -21,11 +22,19 @@ export default function Navbar({
     { label: 'Collection', href: '#catalog', onClick: () => onSelectCategory('all') },
     { label: 'Engineering', href: '#craft' },
     { label: 'Listening room', href: '#listening-room' },
-    { label: 'Reviews', href: '#reviews' }
+    { label: 'Reviews', href: '#reviews' },
+    {
+      label: 'Dashboard',
+      href: '#dashboard',
+      onClick: (e) => {
+        if (e) e.preventDefault();
+        if (onOpenDashboard) onOpenDashboard();
+      }
+    }
   ];
 
-  const handleLinkClick = (link) => {
-    if (link.onClick) link.onClick();
+  const handleLinkClick = (link, e) => {
+    if (link.onClick) link.onClick(e);
     setMobileMenuOpen(false);
   };
 
@@ -49,7 +58,7 @@ export default function Navbar({
                 <a
                   key={idx}
                   href={link.href}
-                  onClick={() => handleLinkClick(link)}
+                  onClick={(e) => handleLinkClick(link, e)}
                   className="hover:text-[#efe9de] transition-colors py-1"
                 >
                   {link.label}
@@ -177,7 +186,7 @@ export default function Navbar({
               <a
                 key={idx}
                 href={link.href}
-                onClick={() => handleLinkClick(link)}
+                onClick={(e) => handleLinkClick(link, e)}
                 className="text-base text-[#efe9de] hover:text-[#c59b4b] transition-colors py-1"
               >
                 {link.label}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import AnnouncementBar from './components/AnnouncementBar';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
@@ -14,10 +14,33 @@ import CheckoutModal from './components/CheckoutModal';
 import WishlistModal from './components/WishlistModal';
 import NewsletterAndFooter from './components/NewsletterAndFooter';
 import Toast from './components/Toast';
+import DashboardPage from './components/DashboardPage';
 
 import { PRODUCTS } from './data/products';
 
 export default function App() {
+  const [activePage, setActivePage] = useState(() =>
+    window.location.hash === '#dashboard' ? 'dashboard' : 'store'
+  );
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setActivePage(window.location.hash === '#dashboard' ? 'dashboard' : 'store');
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const navigateTo = (page) => {
+    setActivePage(page);
+    if (page === 'dashboard') {
+      window.location.hash = 'dashboard';
+      window.scrollTo(0, 0);
+    } else {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      window.scrollTo(0, 0);
+    }
+  };
   const [cart, setCart] = useState([
     // Initialize with Studio 01 default finish for instant interactive preview
     {
@@ -114,8 +137,12 @@ export default function App() {
   const flagshipProduct = PRODUCTS[0];
   const cartTotalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
+  if (activePage === 'dashboard') {
+    return <DashboardPage onBackToStore={() => navigateTo('store')} />;
+  }
+
   return (
-    <div className="min-h-screen bg-[#0b0c0e] text-[#e5e7eb] flex flex-col font-sans selection:bg-[#c7a762] selection:text-black">
+    <div className="min-h-screen bg-[#161513] text-[#efe9de] flex flex-col font-sans selection:bg-[#efe9de] selection:text-[#161513]">
       
       {/* Top Banner */}
       <AnnouncementBar />
@@ -135,6 +162,7 @@ export default function App() {
           const el = document.getElementById('catalog');
           if (el) el.scrollIntoView({ behavior: 'smooth' });
         }}
+        onOpenDashboard={() => navigateTo('dashboard')}
       />
 
       <main className="flex-1">
